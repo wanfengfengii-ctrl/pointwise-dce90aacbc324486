@@ -1,0 +1,1 @@
+"""Photography classroom regression suite."""

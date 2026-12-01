@@ -1,0 +1,10 @@
+{
+  "photos": [
+    {"photo_id": "A", "revision_id": "1", "credit": "林岚", "available": true,
+     "artwork": {"width": 2, "height": 2, "pixels": [[18, 42], [105, 210]], "metadata": {"source_note": "private-A-v1"}}},
+    {"photo_id": "B", "revision_id": "1", "credit": "周禾", "available": true,
+     "artwork": {"width": 2, "height": 2, "pixels": [[33, 144], [63, 230]], "metadata": {"source_note": "private-B-v1"}}},
+    {"photo_id": "C", "revision_id": "1", "credit": "许澄", "available": true,
+     "artwork": {"width": 2, "height": 2, "pixels": [[5, 160], [81, 254]], "metadata": {"source_note": "private-C-v1"}}}
+  ]
+}
