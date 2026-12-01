@@ -6,6 +6,8 @@ from critique.decisions import finish_critique
 from critique.drafts import initialize_draft_store, read_draft, save_draft
 from critique.receipts import find_final_for_pair, initialize_critique_store
 from curation.manifest import SessionManifest
+from disclosure.blind import (blind_status, initialize_blind_store,
+                              read_blind_prepare, register_blind_bind)
 from disclosure.folio import close_session, find_folio_request, initialize_folio_store
 from disclosure.readback import read_item
 from disclosure.reveal import initialize_reveal_store, reveal_pair
@@ -47,12 +49,15 @@ class ClassroomHandler(JsonHandler):
         '/critiques/draft': lambda conn, args: read_draft(conn, args.get('card_id')).as_dict(),
         '/critiques/formal': formal_critique,
         '/items': lambda conn, args: read_item(conn, args.get('item_id')),
+        '/blind/prepare': read_blind_prepare,
+        '/blind/status': blind_status,
     }
     post_routes = {
         '/cards/receive': receive_pair,
         '/critiques/draft': save_draft,
         '/critiques/finish': finish_critique,
         '/reveal': reveal_pair,
+        '/blind/bind': register_blind_bind,
     }
 
     def routes(self, method):
@@ -70,7 +75,7 @@ class ClassroomHandler(JsonHandler):
 
 def serve_classroom(db_path, port=8042, *, workbench_url, handler=ClassroomHandler):
     stores = (initialize_intake_store, initialize_draft_store, initialize_critique_store,
-              initialize_reveal_store, initialize_folio_store)
+              initialize_reveal_store, initialize_folio_store, initialize_blind_store)
     return LoopbackServer(port, handler, db_path, 0x50484352, stores,
                           workbench_url=loopback_url(workbench_url))
 
